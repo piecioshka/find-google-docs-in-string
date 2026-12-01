@@ -14,7 +14,7 @@
         "build": "tsc",
         "test": "vitest run",
         "coverage": "vitest run --coverage",
-        "prepublishOnly": "npm run build"
+        "prepack": "npm run build"
     },
     "dependencies": {
         "minimist": "^1.2.8"

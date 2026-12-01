@@ -32,9 +32,13 @@ const links = find(
 );
 
 console.log(links);
-// - https://docs.google.com/document/d/super-uniq-id/edit
-// - https://docs.google.com/document/d/super-uniq-id-2/edit
+// [
+//   'https://docs.google.com/document/d/super-uniq-id/edit',
+//   'https://docs.google.com/document/d/super-uniq-id-2/edit'
+// ]
 ```
+
+Links to `docs.google.com` (Docs, Sheets, Slides, Forms, Drawings) and `drive.google.com` are returned in full, with query string and hash, without duplicates, in order of first appearance.
 
 ## CLI
 
@@ -46,7 +50,11 @@ npm install -g find-google-docs-in-string
 
 ```bash
 find-google-docs-in-string /path/to/text/file
+cat /path/to/text/file | find-google-docs-in-string
+find-google-docs-in-string --version
 ```
+
+The CLI prints the links as a list (`- https://...`) and exits with code `1` when the file cannot be read.
 
 ## Related
 

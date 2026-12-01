@@ -230,3 +230,75 @@ it('should find multiple different Google product links', () => {
 
     expect(input).toEqual(output);
 });
+
+it('should not return the same link twice', () => {
+    const input = find(
+        `
+        <https://docs.google.com/document/d/dup/edit>
+        https://docs.google.com/document/d/other/edit
+        https://docs.google.com/document/d/dup/edit
+        `
+    );
+    const output = [
+        'https://docs.google.com/document/d/dup/edit',
+        'https://docs.google.com/document/d/other/edit',
+    ];
+
+    expect(input).toEqual(output);
+});
+
+it('should keep query string and hash', () => {
+    const input = find(
+        `See https://docs.google.com/spreadsheets/d/s1/edit?usp=sharing#gid=0 now`
+    );
+    const output = ['https://docs.google.com/spreadsheets/d/s1/edit?usp=sharing#gid=0'];
+
+    expect(input).toEqual(output);
+});
+
+it('should not cut the link at a dot inside the path', () => {
+    const input = find(`https://docs.google.com/document/d/a.b/edit`);
+    const output = ['https://docs.google.com/document/d/a.b/edit'];
+
+    expect(input).toEqual(output);
+});
+
+it('should trim sentence punctuation from the end of the link', () => {
+    const input = find(
+        `Read https://docs.google.com/document/d/end/edit. Then https://docs.google.com/document/d/comma/edit, ok`
+    );
+    const output = [
+        'https://docs.google.com/document/d/end/edit',
+        'https://docs.google.com/document/d/comma/edit',
+    ];
+
+    expect(input).toEqual(output);
+});
+
+it('should stop at closing characters', () => {
+    const input = find(
+        `<https://docs.google.com/document/d/a/edit?x=1> [https://docs.google.com/document/d/b/edit] 'https://docs.google.com/document/d/c/edit'`
+    );
+    const output = [
+        'https://docs.google.com/document/d/a/edit?x=1',
+        'https://docs.google.com/document/d/b/edit',
+        'https://docs.google.com/document/d/c/edit',
+    ];
+
+    expect(input).toEqual(output);
+});
+
+it('should find Google Drive links', () => {
+    const input = find(
+        `File: https://drive.google.com/file/d/f1/view?usp=drive_link`
+    );
+    const output = ['https://drive.google.com/file/d/f1/view?usp=drive_link'];
+
+    expect(input).toEqual(output);
+});
+
+it('should not match partial google drive domain', () => {
+    const input = find(`https://drive.google.com.evil.com/file/d/x/view`);
+
+    expect(input).toEqual([]);
+});
