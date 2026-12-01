@@ -1,6 +1,6 @@
 {
     "name": "find-google-docs-in-string",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "description": "🔨 Find links from Google Docs in string or file",
     "license": "MIT",
     "author": {
